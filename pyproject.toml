@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cohortshield"
+version = "0.1.0"
+description = "Privacy-first clinical CSV ingestion and research pipeline"
+requires-python = ">=3.10"
+dependencies = ["duckdb>=1.1,<2", "fastapi>=0.115,<1", "pydantic>=2.8,<3", "uvicorn>=0.30,<1", "streamlit>=1.50,<2", "plotly>=5.20,<7"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9", "httpx>=0.27,<1"]
+
+[project.scripts]
+cohortshield = "cohortshield.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cohortshield*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
